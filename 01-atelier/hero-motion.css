@@ -1,0 +1,11 @@
+.hero-frame{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s ease;pointer-events:none;transform:scale(1.025)}
+.hero-frame.is-current{opacity:1;animation:hero-drift 8s linear both}
+.hero-frame:not(.is-current){visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
+.hero-motion-controls{position:absolute;right:20px;top:106px;display:flex;gap:3px;padding:4px;border-radius:30px;background:#f9d9e9e8;color:#301a23;z-index:2}
+.hero-motion-controls button{min-width:44px;min-height:44px;padding:8px;border-radius:50%;font:600 12px Arial,sans-serif}
+.hero-motion-controls button[aria-pressed=true]{background:#432b36;color:#fff}
+.hero-motion-controls .hero-pause{border-radius:30px;min-width:64px}
+.motion-paused .hero-frame{animation-play-state:paused}
+@keyframes hero-drift{from{transform:scale(1)}to{transform:scale(1.025)}}
+@media(max-width:768px){.hero-motion-controls{top:94px;right:12px}.opening-campaign .hero-motion-controls{top:110px}}
+@media(prefers-reduced-motion:reduce){.hero-frame,.hero-frame.is-current{animation:none!important;transition:none!important;transform:none}}
